@@ -2,7 +2,10 @@
 
 use_nvm() {
   local node_version=${1:-}
-  [[ -z $node_version && -f .nvmrc ]] && read -r node_version < .nvmrc
+  if [[ -z $node_version && -f .nvmrc ]]; then
+    watch_file .nvmrc
+    read -r node_version < .nvmrc
+  fi
   [[ -z $node_version ]] && log_error "No node version specified and no .nvmrc found" && return 1
 
   if [[ $(node --version 2>/dev/null) == "v${node_version#v}" ]]; then
