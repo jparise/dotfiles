@@ -1,7 +1,14 @@
 # vim:ft=bash
 
 use_nvm() {
-  local node_version=${1:-}
+  local arg install=false node_version=
+  for arg; do
+    case $arg in
+      --install) install=true ;;
+      -*) log_error "use_nvm: unknown option: $arg" && return 1 ;;
+      *) node_version=$arg ;;
+    esac
+  done
   if [[ -z $node_version && -f .nvmrc ]]; then
     watch_file .nvmrc
     read -r node_version < .nvmrc
@@ -21,6 +28,11 @@ use_nvm() {
   # shellcheck disable=SC1091
   source "$NVM_DIR/nvm.sh" --no-use
 
-  nvm use "$node_version" >/dev/null || return 1
+  if $install && ! nvm version "$node_version" >/dev/null; then
+    nvm install "$node_version" || return 1
+  elif ! nvm use "$node_version" >/dev/null; then
+    log_error "to install: . \"\$NVM_DIR/nvm.sh\" && nvm install ${node_version} && direnv reload"
+    return 1
+  fi
   log_status "using node ${node_version}"
 }
