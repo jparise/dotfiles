@@ -19,7 +19,7 @@ use_nvm() {
   fi
 
   # shellcheck disable=SC1091
-  source "$NVM_DIR/nvm.sh"
+  source "$NVM_DIR/nvm.sh" --no-use
 
   nvm use "$node_version" >/dev/null || return 1
   log_status "using node ${node_version}"
