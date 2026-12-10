@@ -5,5 +5,6 @@ auto-theme-light = nord
 compact = true
 cross-file-hunks = true
 start-at-change = true
+filter-unreviewed = true
 wrap = true
 vim-motion = true
