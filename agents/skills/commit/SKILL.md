@@ -40,10 +40,10 @@ Create a git commit for the current changes using a concise subject.
 
 ### References
 
-- If the change relates to a GitHub issue, PR, or discussion, list the relevant
-  numbers after the description, separated by a blank line. Prefix with a
-  keyword like "Fixes" or "Closes" or "Resolves". Default to "See" if there's
-  not a more specific keyword. Group each keyword list on its own line.
+- If the change relates to a GitHub issue, another PR, or discussion, list the
+  relevant numbers after the description, separated by a blank line. Prefix
+  with a keyword like "Fixes" or "Closes" or "Resolves". Default to "See" if
+  there's not a more specific keyword. Group each keyword list on its own line.
   E.g. `Fixes #123` or `See #456, #789`.
 - If there are no references, omit this section entirely (no blank line).
 
